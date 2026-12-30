@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CN2 GIA VPS Checklist &amp; Tools | cn2giavpspingce</title>
+  <meta name="description" content="Independent checklist and free browser-side utilities for verifying CN2 GIA (AS4809), AS9929, and CMIN2 VPS routing, billing rules, and stock status." />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --border: #d1d9e0;
+      --accent: #0969da;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --card: #161b22;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --accent: #58a6ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header { margin-bottom: 28px; }
+    h1 { font-size: 1.8rem; margin: 0 0 8px; line-height: 1.3; }
+    .lead { color: var(--muted); margin: 0 0 18px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-top: 18px;
+    }
+    h2 { font-size: 1.15rem; margin: 0 0 12px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    ul { margin: 0; padding-left: 20px; }
+    li + li { margin-top: 6px; }
+    a { color: var(--accent); }
+    footer {
+      margin-top: 28px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>CN2 GIA VPS Checklist &amp; Tools</h1>
+      <p class="lead">
+        Independent route-verification notes and billing checklist maintained by
+        <a href="https://cn2vpspingce.com/">CN2 VPS 评测网</a> (Author: Bob).
+      </p>
+      <div class="btns">
+        <a class="btn btn-primary" href="https://cn2vpspingce.com/tools/cn2-checker/">CN2 GIA 路由鉴别器</a>
+        <a class="btn" href="https://cn2vpspingce.com/guide/how-to-choose/">选购避坑总手册</a>
+        <a class="btn" href="https://cn2vpspingce.com/monitor/stock/">实时库存监控</a>
+        <a class="btn" href="https://cn2vpspingce.com/tools/total-cost/">两年总成本计算器</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Common China-Optimized Route ASNs</h2>
+      <table>
+        <thead>
+          <tr><th>Route</th><th>ASN / Hint</th><th>What to check</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>China Telecom CN2 GIA</td>
+            <td><code>AS4809</code> (<code>59.43.*.*</code>)</td>
+            <td>Verify the return path stays on pure <code>59.43.*.*</code> hops during evening peak hours.</td>
+          </tr>
+          <tr>
+            <td>China Telecom CN2 GT</td>
+            <td><code>AS4134</code> + <code>59.43.*.*</code></td>
+            <td>Mixed 163 backbone hops (<code>202.97.*.*</code>) indicate GT/hybrid routing rather than pure GIA.</td>
+          </tr>
+          <tr>
+            <td>China Unicom Premium</td>
+            <td><code>AS9929</code></td>
+            <td>Often used alongside CN2 GIA for tri-carrier optimization.</td>
+          </tr>
+          <tr>
+            <td>China Mobile Premium</td>
+            <td><code>AS58807</code> (CMIN2)</td>
+            <td>Check whether IPv6 also uses the optimized path or falls back to standard routing.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Before You Pay: 4 Quick Checks</h2>
+      <ul>
+        <li><strong>Tax &amp; VAT:</strong> Some EU-registered providers (such as V.PS) display prices excluding VAT.</li>
+        <li><strong>Setup fees:</strong> Monthly billing on select Asian locations can carry one-time setup fees (e.g., €50 on select V.PS Singapore/Tokyo monthly plans).</li>
+        <li><strong>Refund rules:</strong> Terms range from 48-hour unconditional refunds (LisaHost), to 3-day usage-capped rules (DMIT ≤ 30 GB, VMISS ≤ 10 GB with handling fees), to no-refund policies (GreenCloud).</li>
+        <li><strong>Currency &amp; renewals:</strong> Compare 2-year total cost across USD, CAD, EUR, and CNY instead of headline monthly math.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Resources &amp; Links</h2>
+      <ul>
+        <li>Main site: <a href="https://cn2vpspingce.com/">cn2vpspingce.com</a></li>
+        <li>Checklist repository: <a href="https://github.com/cn2giavpspingce/cn2-gia-vps-checklist">cn2giavpspingce/cn2-gia-vps-checklist</a></li>
+        <li>Route &amp; budget selector: <a href="https://cn2vpspingce.com/tools/chooser/">cn2vpspingce.com/tools/chooser/</a></li>
+        <li>Telegram stock alerts (30-min check): <a href="https://t.me/cn2vpspingce">t.me/cn2vpspingce</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>No affiliate links are hosted on this page. Always verify latest terms directly on each provider's website before purchasing.</p>
+    </footer>
+  </main>
+</body>
+</html>
